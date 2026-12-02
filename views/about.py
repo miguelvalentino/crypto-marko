@@ -95,7 +95,7 @@ with col_step1:
         st.caption("Data Ingestion & Extraction")
         st.markdown(
             """
-            * Ekstraksi data historis harian dari **Indodax** (pasar IDR) dan **Binance** (pasar global).
+            * Ekstraksi 1.500 data harian dari **Indodax** (IDR) dan **Binance** (dikonversi ke IDR).
             * Pengambilan 10 fitur OHLCV (*Open, High, Low, Close, Volume*).
             """
         )
@@ -106,9 +106,9 @@ with col_step2:
         st.caption("Data Cleaning & Sequencing")
         st.markdown(
             r"""
-            * Penggabungan (*merged*) data lintas bursa berdasarkan stempel waktu.
-            * Normalisasi `MinMaxScaler` pada data latih.
-            * Pembentukan sekuens *sliding window* 30 hari dan target $H \in \{1, 3, 7, 14, 30\}$.
+            * Penggabungan (*merged*) lintas bursa dan pembagian kronologis 70/15/15.
+            * Normalisasi `MinMaxScaler` pada data latih (*fit* di *train*).
+            * Sekuens *sliding window* 60 hari dan target $H \in \{1, 3, 7, 14, 30\}$.
             """
         )
 
@@ -118,8 +118,8 @@ with col_step3:
         st.caption("Deep Learning Training")
         st.markdown(
             """
-            * Pembangunan arsitektur **LSTM (64 unit)** dan **TCN (4 blok dilasi)**.
-            * Pelatihan dengan Early Stopping dan optimasi Adam ($lr=0.0005$).
+            * Arsitektur **Stacked LSTM (64→32 unit)** dan **TCN (4 blok dilasi)**.
+            * Optimasi Adam ($lr=0.001$), *loss* MAE, *ReduceLROnPlateau*, dan *Early Stopping*.
             * Evaluasi metrik MAE, RMSE, MAPE, dan $R^2$.
             """
         )
